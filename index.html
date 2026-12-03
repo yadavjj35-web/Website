@@ -1,39 +1,460 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a43">
+<title>Webnestic Store | Online Shopping</title>
+<meta name="description" content="Shop online at Webnestic Store. Discover products from multiple sellers.">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#102a43">
-
-    <meta name="description"
-          content="Webnestic Store - Your Marketplace. Your Business. Shop products from independent sellers.">
-
-    <title>Webnestic Store | Online Shopping Marketplace</title>
-
-    <link rel="icon" type="image/svg+xml"
-          href="/favicon.svg">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#102a43;--teal:#0e8f83;--light:#f4f8f7;--text:#203746}
+body{font-family:Arial,sans-serif;color:var(--text);background:white}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.top{background:var(--navy);color:white;text-align:center;padding:9px;font-size:12px}
+header{padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #eee;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;color:var(--navy);text-decoration:none}
+.logo span{color:var(--teal)}
+.search{display:flex;flex:1;max-width:450px}
+.search input{width:100%;padding:12px;border:1px solid #ddd;border-radius:5px 0 0 5px;outline:none}
+.search button{background:var(--teal);color:white;border:0;padding:0 18px;border-radius:0 5px 5px 0}
+.nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav button{border:0;background:none;color:var(--navy);font-weight:bold;font-size:13px}
+.nav .cart{background:var(--navy);color:white;padding:11px 15px;border-radius:5px}
+.categories{display:flex;justify-content:center;gap:25px;padding:14px;overflow:auto;border-bottom:1px solid #eee}
+.categories button{border:0;background:none;color:#536675;white-space:nowrap}
+.categories button.active{color:var(--teal);font-weight:bold}
+main{max-width:1250px;margin:auto;padding:20px 5%}
+.hero{background:#edf5f3;border-radius:10px;min-height:350px;display:flex;align-items:center;padding:45px 7%;position:relative;overflow:hidden}
+.hero-content{position:relative;z-index:2;max-width:500px}
+.hero small{color:var(--teal);font-weight:bold;letter-spacing:3px}
+.hero h1{font-size:55px;line-height:1.1;color:var(--navy);margin:20px 0}
+.hero h1 span{color:var(--teal)}
+.hero p{color:#657782;line-height:1.8;margin-bottom:20px}
+.primary{background:var(--teal);color:white;border:0;padding:13px 20px;border-radius:5px;font-weight:bold}
+.hero-art{position:absolute;right:8%;font-size:145px;color:#0e8f8320}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;padding:28px 0;border-bottom:1px solid #eee}
+.benefits div{text-align:center;padding:10px}
+.benefits strong{display:block;font-size:13px;margin:7px}
+.benefits small{color:#82919a;font-size:11px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:45px 0 22px}
+.heading h2{font-size:27px;color:var(--navy)}
+.heading h2 span{color:var(--teal)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{border:1px solid #eee;border-radius:8px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 25px #0001}
+.product-img{height:190px;background:#edf4f2;display:grid;place-items:center;position:relative}
+.product-img img{width:100%;height:100%;object-fit:cover}
+.product-img .symbol{font-size:65px;color:#648b86}
+.wish{position:absolute;right:10px;top:10px;border:0;background:white;border-radius:50%;width:32px;height:32px;color:#e45b69}
+.card-info{padding:14px}
+.card-info small{color:var(--teal);font-size:10px}
+.card-info h3{font-size:15px;margin:9px 0}
+.card-info p{font-size:12px;color:#7a8991;min-height:28px}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:15px}
+.price strong{font-size:17px;color:var(--navy)}
+.price button{background:var(--navy);color:white;border:0;border-radius:4px;padding:9px 11px;font-size:11px}
+.seller-banner{margin:55px 0;background:var(--navy);color:white;padding:35px;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.seller-banner h2{margin:10px 0}
+.seller-banner p{font-size:13px;color:#ccd8df;line-height:1.7}
+footer{background:#f3f7f7;text-align:center;padding:35px 15px;color:#77868e;font-size:12px}
+footer strong{color:var(--navy);font-size:20px}
+footer p{margin:10px}
+.overlay{position:fixed;inset:0;background:#0009;z-index:10;display:none;align-items:center;justify-content:center;padding:15px}
+.modal{background:white;border-radius:10px;padding:25px;width:100%;max-width:450px;max-height:90vh;overflow:auto;position:relative}
+.modal h2{color:var(--navy);margin:5px 0 20px}
+.close{position:absolute;right:18px;top:15px;border:0;background:none;font-size:25px}
+.form{display:grid;gap:13px}
+.form label{font-size:12px;font-weight:bold;color:#526675}
+.form input,.form select,.form textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #ddd;border-radius:5px;outline-color:var(--teal)}
+.form textarea{min-height:75px}
+.full{width:100%;margin-top:8px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:13px 0;font-size:13px;gap:10px}
+.qty button{padding:4px 9px;border:1px solid #ddd;background:white;margin:0 5px}
+.total{display:flex;justify-content:space-between;padding:20px 0;font-weight:bold}
+.empty{text-align:center;padding:35px;color:#888}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:white;padding:14px 20px;border-radius:6px;z-index:20;font-size:13px}
+.switch{text-align:center;margin-top:15px;font-size:12px}
+.switch button{border:0;background:none;color:var(--teal);font-weight:bold}
+@media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}.benefits{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:43px}}
+@media(max-width:550px){
+header{justify-content:center}
+.logo{width:100%;text-align:center}
+.search{order:2;flex-basis:100%}
+.nav{justify-content:center;width:100%}
+.categories{justify-content:flex-start}
+.hero{min-height:330px;padding:30px 22px}
+.hero h1{font-size:40px}
+.hero-art{right:-20px;font-size:100px;opacity:.6}
+.products{gap:10px}
+.product-img{height:145px}
+.card-info{padding:10px}
+.card-info h3{font-size:13px}
+.price strong{font-size:14px}
+.price button{padding:8px;font-size:10px}
+.seller-banner{display:block;padding:25px}
+.seller-banner button{margin-top:20px}
+}
+</style>
 </head>
 
 <body>
 
-    <!-- React Website Root -->
-    <div id="root"></div>
+<div class="top">Welcome to Webnestic Store | Your Marketplace. Your Business.</div>
 
-    <!-- Main React Application -->
-    <script type="module" src="/src/main.jsx"></script>
+<header>
+<a href="#" class="logo">WEBNESTIC <span>STORE</span></a>
 
+<div class="search">
+<input type="search" id="search" placeholder="Search products...">
+<button onclick="renderProducts()">Search</button>
+</div>
+
+<div class="nav">
+<button onclick="openModal('login')">Login</button>
+<button onclick="openModal('register')">Register</button>
+<button onclick="openModal('orders')">Orders</button>
+<button class="cart" onclick="openModal('cart')">Cart (<span id="cartCount">0</span>)</button>
+</div>
+</header>
+
+<div class="categories" id="categories">
+<button class="active" onclick="filterCategory('All',this)">All</button>
+<button onclick="filterCategory('Electronics',this)">Electronics</button>
+<button onclick="filterCategory('Fashion',this)">Fashion</button>
+<button onclick="filterCategory('Home',this)">Home</button>
+<button onclick="filterCategory('Beauty',this)">Beauty</button>
+<button onclick="filterCategory('Sports',this)">Sports</button>
+</div>
+
+<main>
+
+<section class="hero">
+<div class="hero-content">
+<small>DISCOVER SOMETHING BETTER</small>
+<h1>Good Finds.<br><span>Great Value.</span></h1>
+<p>Discover amazing products from independent sellers. Shop your favourite products at Webnestic Store.</p>
+<button class="primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">SHOP NOW →</button>
+</div>
+<div class="hero-art">✦</div>
+</section>
+
+<section class="benefits">
+<div>◇<strong>Quality Products</strong><small>Discover great finds</small></div>
+<div>♧<strong>Multiple Sellers</strong><small>Independent stores</small></div>
+<div>↗<strong>Easy Shopping</strong><small>Simple ordering</small></div>
+<div>♡<strong>Customer Support</strong><small>We are here to help</small></div>
+</section>
+
+<div class="heading" id="products">
+<h2>Explore Products<span>.</span></h2>
+<span id="productCount">0 Products</span>
+</div>
+
+<div class="products" id="productList"></div>
+
+<section class="seller-banner">
+<div>
+<small style="color:#75d1c1">GROW YOUR BUSINESS</small>
+<h2>Become a Seller!</h2>
+<p>Sell your products on Webnestic Store.<br>Reach more customers and grow your business.</p>
+</div>
+<button class="primary" onclick="openModal('seller')">START SELLING →</button>
+</section>
+
+</main>
+
+<footer>
+<strong>WEBNESTIC STORE</strong>
+<p>Your Marketplace. Your Business.</p>
+<p>Home | About Us | Contact | Privacy Policy | Terms & Conditions</p>
+<p>© 2026 Webnestic Store. All Rights Reserved.</p>
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+<div class="modal">
+<button class="close" onclick="closeModal()">×</button>
+<div id="modalContent"></div>
+</div>
+</div>
+
+<script>
+// PRODUCT DATABASE (DEMO)
+let products=JSON.parse(localStorage.getItem('ws_products'))||[
+{id:1,name:'Wireless Headphones',category:'Electronics',price:1299,stock:20,symbol:'🎧',seller:'Webnestic Store',description:'Premium wireless audio experience'},
+{id:2,name:'Smart Watch',category:'Electronics',price:2199,stock:15,symbol:'⌚',seller:'Tech Store',description:'Smart everyday companion'},
+{id:3,name:'Fashion Backpack',category:'Fashion',price:899,stock:25,symbol:'🎒',seller:'Fashion Hub',description:'Stylish everyday backpack'},
+{id:4,name:'Desk Lamp',category:'Home',price:749,stock:10,symbol:'💡',seller:'Home Store',description:'Modern home and office lamp'},
+{id:5,name:'Running Shoes',category:'Sports',price:1599,stock:12,symbol:'👟',seller:'Sports Shop',description:'Comfortable sports shoes'},
+{id:6,name:'Beauty Kit',category:'Beauty',price:599,stock:18,symbol:'💄',seller:'Beauty World',description:'Daily beauty essentials'},
+{id:7,name:'Bluetooth Speaker',category:'Electronics',price:999,stock:30,symbol:'🔊',seller:'Tech Store',description:'Portable wireless speaker'},
+{id:8,name:'Home Cushion',category:'Home',price:399,stock:40,symbol:'🛋️',seller:'Home Store',description:'Comfortable home cushion'}
+];
+
+let cart=JSON.parse(localStorage.getItem('ws_cart'))||[];
+let wishlist=JSON.parse(localStorage.getItem('ws_wishlist'))||[];
+let user=JSON.parse(localStorage.getItem('ws_user'))||null;
+let currentCategory='All';
+
+function save(){
+localStorage.setItem('ws_products',JSON.stringify(products));
+localStorage.setItem('ws_cart',JSON.stringify(cart));
+localStorage.setItem('ws_wishlist',JSON.stringify(wishlist));
+localStorage.setItem('ws_user',JSON.stringify(user));
+}
+
+function money(n){
+return '₹'+Number(n).toLocaleString('en-IN');
+}
+
+function renderProducts(){
+let q=document.getElementById('search').value.toLowerCase();
+let list=products.filter(p=>
+(currentCategory==='All'||p.category===currentCategory)&&
+(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q))
+);
+document.getElementById('productCount').innerText=list.length+' Products';
+
+document.getElementById('productList').innerHTML=list.map(p=>`
+<div class="card">
+<div class="product-img">
+${p.image?`<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}">`:`<span class="symbol">${p.symbol||'📦'}</span>`}
+<button class="wish" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?'♥':'♡'}</button>
+</div>
+<div class="card-info">
+<small>${escapeHTML(p.seller||'Marketplace Seller')} · ${escapeHTML(p.category)}</small>
+<h3>${escapeHTML(p.name)}</h3>
+<p>${escapeHTML(p.description||'Quality product')}</p>
+<div class="price">
+<strong>${money(p.price)}</strong>
+<button onclick="addCart(${p.id})">Add to Cart</button>
+</div>
+</div>
+</div>
+`).join('')||'<div class="empty">No products found.</div>';
+}
+
+function escapeHTML(value){
+return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function filterCategory(category,button){
+currentCategory=category;
+document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+renderProducts();
+}
+
+function addCart(id){
+let p=products.find(x=>x.id===id);
+if(!p)return;
+let found=cart.find(x=>x.id===id);
+if(found)found.quantity++;
+else cart.push({...p,quantity:1});
+save();
+updateCart();
+toast('Product added to cart!');
+}
+
+function updateCart(){
+document.getElementById('cartCount').innerText=cart.reduce((a,b)=>a+b.quantity,0);
+save();
+}
+
+function toggleWish(id){
+if(wishlist.includes(id))wishlist=wishlist.filter(x=>x!==id);
+else wishlist.push(id);
+save();
+renderProducts();
+}
+
+function toast(message){
+let t=document.createElement('div');
+t.className='toast';
+t.innerText=message;
+document.body.appendChild(t);
+setTimeout(()=>t.remove(),2500);
+}
+
+function openModal(type){
+let html='';
+if(type==='login'||type==='register'||type==='seller'){
+let role=type==='seller'?'seller':'customer';
+html=`
+<h2>${type==='login'?'Welcome Back':type==='seller'?'Become a Seller':'Create Account'}</h2>
+<form class="form" onsubmit="accountSubmit(event,'${type}','${role}')">
+${type!=='login'?`
+<label>Full Name<input name="name" required></label>
+<label>Phone Number<input name="phone" required></label>`:''}
+<label>Email Address<input type="email" name="email" required></label>
+<label>Password<input type="password" name="password" minlength="8" required></label>
+<button class="primary full">${type==='login'?'Login':'Create Account'}</button>
+</form>
+<p class="switch">${type==='login'?'New customer?':'Already registered?'}
+<button onclick="openModal('${type==='login'?'register':'login'}')">${type==='login'?'Register':'Login'}</button></p>`;
+}
+
+if(type==='cart'){
+html=`<h2>Shopping Cart</h2>
+${cart.length?cart.map(p=>`
+<div class="cart-row">
+<div><b>${escapeHTML(p.name)}</b><br>${money(p.price)} × ${p.quantity}</div>
+<div class="qty">
+<button onclick="changeQty(${p.id},-1)">−</button>
+${p.quantity}
+<button onclick="changeQty(${p.id},1)">+</button>
+<button onclick="removeCart(${p.id})">×</button>
+</div>
+</div>`).join(''):'<div class="empty">Your cart is empty.</div>'}
+<div class="total"><span>Total</span><span>${money(cart.reduce((a,b)=>a+b.price*b.quantity,0))}</span></div>
+${cart.length?'<button class="primary full" onclick="openModal(\\'checkout\\')">Proceed to Checkout →</button>':''}`;
+}
+
+if(type==='checkout'){
+html=`
+<h2>Checkout</h2>
+<form class="form" onsubmit="placeOrder(event)">
+<label>Full Name<input name="name" required value="${escapeHTML(user?.name||'')}"></label>
+<label>Mobile Number<input name="phone" required value="${escapeHTML(user?.phone||'')}"></label>
+<label>Delivery Address<textarea name="address" required></textarea></label>
+<label>Payment Method
+<select name="payment"><option value="COD">Cash on Delivery</option><option value="Online">Online Payment (Gateway setup required)</option></select>
+</label>
+<div class="total"><span>Total</span><span>${money(cart.reduce((a,b)=>a+b.price*b.quantity,0))}</span></div>
+<button class="primary full">Place Order</button>
+</form>`;
+}
+
+if(type==='orders'){
+html=`<h2>My Orders</h2>
+${user?'<div id="orderHistory"></div>':'<p>Please login to see your orders.</p>'}`;
+}
+
+if(type==='addProduct'){
+html=`
+<h2>Add New Product</h2>
+<form class="form" onsubmit="addProduct(event)">
+<label>Product Name<input name="name" required></label>
+<label>Category
+<select name="category">
+<option>Electronics</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Sports</option><option>General</option>
+</select></label>
+<label>Price<input name="price" type="number" min="0" required></label>
+<label>Stock<input name="stock" type="number" min="0" required></label>
+<label>Image URL (optional)<input name="image"></label>
+<label>Description<textarea name="description"></textarea></label>
+<button class="primary full">Submit Product</button>
+</form>`;
+}
+
+document.getElementById('modalContent').innerHTML=html;
+document.getElementById('overlay').style.display='flex';
+if(type==='orders')renderOrders();
+}
+
+function closeModal(){
+document.getElementById('overlay').style.display='none';
+}
+
+function accountSubmit(e,type,role){
+e.preventDefault();
+let f=new FormData(e.target);
+let email=f.get('email').trim().toLowerCase();
+let password=f.get('password');
+
+let accounts=JSON.parse(localStorage.getItem('ws_accounts'))||[];
+
+if(type==='login'){
+let found=accounts.find(a=>a.email===email&&a.password===password);
+if(!found){toast('Invalid login details');return;}
+user=found;
+}else{
+if(accounts.some(a=>a.email===email)){toast('Email already registered');return;}
+user={id:Date.now(),name:f.get('name'),phone:f.get('phone'),email,role};
+accounts.push({...user,password});
+localStorage.setItem('ws_accounts',JSON.stringify(accounts));
+}
+save();
+closeModal();
+toast('Welcome '+user.name);
+}
+
+function changeQty(id,delta){
+let p=cart.find(x=>x.id===id);
+if(!p)return;
+p.quantity+=delta;
+if(p.quantity<=0)cart=cart.filter(x=>x.id!==id);
+save();updateCart();openModal('cart');
+}
+
+function removeCart(id){
+cart=cart.filter(x=>x.id!==id);
+save();updateCart();openModal('cart');
+}
+
+function placeOrder(e){
+e.preventDefault();
+if(!user){toast('Please login first');return;}
+let f=new FormData(e.target);
+let orders=JSON.parse(localStorage.getItem('ws_orders'))||[];
+let total=cart.reduce((a,b)=>a+b.price*b.quantity,0);
+orders.push({
+id:'WS'+Date.now(),
+customer:user.email,
+items:cart,
+total,
+name:f.get('name'),
+phone:f.get('phone'),
+address:f.get('address'),
+payment:f.get('payment'),
+status:'Order Placed',
+date:new Date().toLocaleString()
+});
+localStorage.setItem('ws_orders',JSON.stringify(orders));
+cart=[];
+save();updateCart();
+closeModal();
+toast('Order placed successfully!');
+}
+
+function renderOrders(){
+let all=JSON.parse(localStorage.getItem('ws_orders'))||[];
+let mine=all.filter(o=>o.customer===user?.email);
+document.getElementById('orderHistory').innerHTML=mine.length?
+mine.map(o=>`<div class="cart-row"><div><b>${o.id}</b><br>${o.date}<br>${escapeHTML(o.status)}</div><b>${money(o.total)}</b></div>`).join(''):
+'<div class="empty">No orders found.</div>';
+}
+
+function addProduct(e){
+e.preventDefault();
+if(!user||user.role!=='seller'){toast('Seller account required');return;}
+let f=new FormData(e.target);
+products.push({
+id:Date.now(),
+name:f.get('name'),
+category:f.get('category'),
+price:Number(f.get('price')),
+stock:Number(f.get('stock')),
+image:f.get('image'),
+description:f.get('description'),
+seller:user.name,
+symbol:'📦'
+});
+save();
+renderProducts();
+closeModal();
+toast('Product added to demo store!');
+}
+
+document.getElementById('search').addEventListener('input',renderProducts);
+
+renderProducts();
+updateCart();
+
+</script>
 </body>
 </html>
